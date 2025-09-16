@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise.all()</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .controls {
+            margin-bottom: 1rem;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #output {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Promise.all()</h1>
+    <p>This example demonstrates parallel promise execution with <code>Promise.all()</code>. Click the buttons to run scenarios where all promises succeed or where one fails.</p>
+    <div class="controls">
+        <button id="successBtn">Run Success Scenario</button>
+        <button id="failureBtn">Run Failure Scenario</button>
+    </div>
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById('output');
+
+        const log = (message) => {
+            output.innerHTML += `<span>${message}\n</span>`;
+        };
+
+        const logError = (message) => {
+            output.innerHTML += `<span class="error">${message}\n</span>`;
+        };
+
+        const yaseen = {
+            requestBook: function(bookType, shouldReject = false) {
+                return new Promise((resolve, reject) => {
+                    log(`Requesting ${bookType} book...`);
+                    setTimeout(() => {
+                        if (shouldReject) {
+                            reject(new Error(`${bookType} book out of stock!`));
+                        } else {
+                            resolve(bookType);
+                        }
+                    }, bookType === "Maths" ? 2500 : 1000);
+                });
+            }
+        };
+
+        const doParallelHomework = (mathsShouldReject) => {
+            output.innerHTML = '';
+            log("Executing parallel homework...");
+            console.time("executing parallel");
+
+            const mathsPromise = yaseen.requestBook("Maths", mathsShouldReject);
+            const physicsPromise = yaseen.requestBook("Physics");
+
+            Promise.all([mathsPromise, physicsPromise])
+                .then((results) => {
+                    log(`Received all books in parallel: ${results}`);
+                    const [mathsBook, physicsBook] = results;
+
+                    log(`Look at homework instructions for ${mathsBook}.`);
+                    log(`Write in the notebook for ${mathsBook}.`);
+
+                    log(`Look at homework instructions for ${physicsBook}.`);
+                    log(`Write in the notebook for ${physicsBook}.`);
+
+                    log("All parallel homework finished!");
+                })
+                .catch((error) => {
+                    logError(`An error occurred during parallel homework: ${error.message}`);
+                })
+                .finally(() => {
+                    log("Parallel homework attempt completed.");
+                    console.timeEnd("executing parallel");
+                    log("Total execution time is logged in the browser console.");
+                });
+
+            log("Ahmed is waiting for all books simultaneously.");
+        };
+
+        document.getElementById('successBtn').addEventListener('click', () => {
+            doParallelHomework(false);
+        });
+
+        document.getElementById('failureBtn').addEventListener('click', () => {
+            doParallelHomework(true);
+        });
+    </script>
+</body>
+</html>

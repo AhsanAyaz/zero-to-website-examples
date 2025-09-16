@@ -1,0 +1,17 @@
+.box { padding: 1rem; margin: 1rem; border: 2px solid #00796b; background-color: #e0f2f1; }
+.visibility-hidden { visibility: hidden; }
+.display-none { display: none; }
+.display-block {
+    display: block;
+    background-color: #fce4ec;
+    border: 2px solid #d81b60;
+    padding: 1rem;
+    margin: 1rem;
+}
+.display-inline {
+    display: inline;
+    background-color: #e3f2fd;
+    border: 2px solid #1565c0;
+    padding: 1rem;
+    margin: 1rem;
+}

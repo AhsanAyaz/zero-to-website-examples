@@ -1,0 +1,56 @@
+/* Universal Selector */
+/* This applies to EVERY element on the page. Use with caution. */
+* {
+    box-sizing: border-box; /* A common use case for the universal selector */
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.example-container {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 5px;
+}
+
+/* Grouping Selector */
+/* Applies the same style to h2, h3, and button elements */
+h2, h3, button {
+    color: #2d6a4f;
+}
+
+/* --- Combination Selectors --- */
+
+/* Descendant Selector (space) */
+/* Selects all <p> elements inside an element with class="descendant" */
+.descendant p {
+    background-color: #e0f2f1;
+    border-left: 3px solid #00796b;
+    padding: 0.5rem;
+}
+
+/* Child Selector (>) */
+/* Selects only <p> elements that are DIRECT children of an element with class="child" */
+.child > p {
+    background-color: #e3f2fd;
+    border-left: 3px solid #1565c0;
+    padding: 0.5rem;
+}
+
+/* Adjacent Sibling Selector (+) */
+/* Selects the FIRST <p> element that IMMEDIATELY follows an <h4> */
+.adjacent-sibling h4 + p {
+    background-color: #fce4ec;
+    border-left: 3px solid #d81b60;
+    padding: 0.5rem;
+}
+
+/* General Sibling Selector (~) */
+/* Selects ALL <p> elements that are siblings of and come AFTER an <h4> */
+.general-sibling h4 ~ p {
+    background-color: #f3e5f5;
+    border-left: 3px solid #7b1fa2;
+    padding: 0.5rem;
+}

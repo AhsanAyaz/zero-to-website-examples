@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Input Types</title>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>HTML Input Types</h1>
+    <p>The <code>&lt;input&gt;</code> element is the most versatile form element, and its behavior changes based on the <code>type</code> attribute.</p>
+
+    <hr>
+
+    <form action="https://www.w3schools.com/action_page.php" method="GET" target="_blank">
+        <fieldset>
+            <legend>Common Input Types</legend>
+
+            <label for="text-input">Text:</label>
+            <input type="text" id="text-input" name="text-input" value="Default text"><br><br>
+
+            <label for="password-input">Password:</label>
+            <input type="password" id="password-input" name="password-input"><br><br>
+
+            <label for="submit-button">Submit Button:</label>
+            <input type="submit" id="submit-button" value="Submit Form"><br><br>
+
+            <label for="reset-button">Reset Button:</label>
+            <input type="reset" id="reset-button" value="Reset Form"><br><br>
+
+            <label for="button-button">Generic Button:</label>
+            <input type="button" id="button-button" value="Click Me" onclick="alert('Hello World!')"><br><br>
+
+            <p>Radio Buttons (select one):</p>
+            <input type="radio" id="html" name="fav_language" value="HTML">
+            <label for="html">HTML</label><br>
+            <input type="radio" id="css" name="fav_language" value="CSS" checked>
+            <label for="css">CSS</label><br>
+            <input type="radio" id="javascript" name="fav_language" value="JavaScript">
+            <label for="javascript">JavaScript</label><br><br>
+
+            <p>Checkboxes (select many):</p>
+            <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+            <label for="vehicle1"> I have a bike</label><br>
+            <input type="checkbox" id="vehicle2" name="vehicle2" value="Car" checked>
+            <label for="vehicle2"> I have a car</label><br><br>
+
+        </fieldset>
+        <br>
+        <fieldset>
+            <legend>Newer HTML5 Input Types</legend>
+
+            <label for="color-picker">Color Picker:</label>
+            <input type="color" id="color-picker" name="color-picker" value="#ff0000"><br><br>
+
+            <label for="date-picker">Date Picker:</label>
+            <input type="date" id="date-picker" name="date-picker"><br><br>
+            
+            <label for="datetime-local-picker">Date and Time (Local):</label>
+            <input type="datetime-local" id="datetime-local-picker" name="datetime-local-picker"><br><br>
+
+            <label for="email-input">Email:</label>
+            <input type="email" id="email-input" name="email-input"><br><br>
+
+            <label for="file-upload">File Upload:</label>
+            <input type="file" id="file-upload" name="file-upload"><br><br>
+
+            <label for="number-input">Number:</label>
+            <input type="number" id="number-input" name="number-input" min="1" max="10"><br><br>
+
+            <label for="range-slider">Range Slider:</label>
+            <input type="range" id="range-slider" name="range-slider" min="0" max="100" value="50"><br><br>
+
+            <label for="search-input">Search:</label>
+            <input type="search" id="search-input" name="search-input"><br><br>
+
+            <label for="tel-input">Telephone:</label>
+            <input type="tel" id="tel-input" name="tel-input"><br><br>
+
+            <label for="url-input">URL:</label>
+            <input type="url" id="url-input" name="url-input"><br><br>
+
+        </fieldset>
+        <br>
+        <input type="submit">
+    </form>
+</body>
+</html>

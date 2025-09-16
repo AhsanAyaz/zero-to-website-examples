@@ -1,0 +1,112 @@
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+#mainHeader {
+  margin: 10px 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#reloadButton,
+.user-message-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  outline: none;
+  border: 1px solid transparent; /* Ensure button border is transparent by default */
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+#reloadButton:hover,
+.user-message-button:hover {
+  border-color: black;
+}
+
+/* Spinner animation */
+@keyframes spinning {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#reloadButton.spin {
+  animation: spinning 0.3s linear infinite;
+}
+
+#usersListSection {
+  margin-inline: 30px;
+  padding-bottom: 50px; /* Padding for scrolling space at the bottom */
+}
+
+#usersList {
+  list-style: none;
+  display: flex;
+  flex-direction: column; /* Arrange items vertically */
+  gap: 16px; /* Space between list items */
+  padding: 0; /* Remove default padding from UL */
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 16px;
+  width: auto; /* Allow items to adjust width */
+  gap: 16px; /* Space between internal elements */
+}
+
+.user-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%; /* Make image circular */
+  flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+.user-content {
+  flex: 1; /* Allow content to take available space */
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px; /* Space between image and text content */
+  min-width: 0; /* Allow text to wrap within container */
+}
+
+.user-content .primary-content {
+  font-weight: bold;
+  white-space: nowrap; /* Prevent name from wrapping prematurely */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-content .secondary-content {
+  font-size: 14px;
+  color: #5c5c5c;
+  white-space: nowrap; /* Prevent email/contact from wrapping prematurely */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* For mobile responsiveness, allow text to wrap */
+@media (max-width: 600px) {
+  .user-content .primary-content,
+  .user-content .secondary-content {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word; /* Break long words */
+  }
+}

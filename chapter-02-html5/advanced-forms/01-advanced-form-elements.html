@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Form Elements</title>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>Advanced Form Elements</h1>
+    <p>This example demonstrates fieldset, legend, select, and datalist elements.</p>
+
+    <hr>
+
+    <form action="https://www.w3schools.com/action_page.php" method="GET" target="_blank">
+        <fieldset>
+            <legend>Personal Details</legend>
+
+            <label for="firstName">First name:</label>
+            <br>
+            <input type="text" id="firstName" name="first-name" required>
+            <br><br>
+
+            <label for="lastName">Last name:</label>
+            <br>
+            <input type="text" id="lastName" name="last-name">
+            <br><br>
+
+            <label for="location">Location (with datalist):</label>
+            <br>
+            <input name="location" id="location" list="locationPossibilities">
+            <datalist id="locationPossibilities">
+                <option>Pakistan</option>
+                <option>India</option>
+                <option>Sweden</option>
+            </datalist>
+        </fieldset>
+        
+        <br>
+
+        <fieldset>
+            <legend>Technical Details</legend>
+
+            <label for="technology">Technology (Dropdown):</label>
+            <br>
+            <select name="tech" id="technology">
+                <option value="js">JavaScript</option>
+                <option value="c-sharp">C#</option>
+                <option value="java" selected>Java</option>
+                <option value="golang">Golang</option>
+            </select>
+            <br><br>
+
+            <label for="technologies">Technologies (Multiple Select):</label>
+            <br>
+            <select name="tech-multiple" id="technologies" multiple size="4">
+                <option value="js">JavaScript</option>
+                <option value="c-sharp">C#</option>
+                <option value="java">Java</option>
+                <option value="golang">Golang</option>
+            </select>
+
+        </fieldset>
+
+        <br>
+        <input type="submit">
+    </form>
+</body>
+</html>

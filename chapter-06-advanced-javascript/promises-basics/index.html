@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Promises Basics</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        #output {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Promises Basics</h1>
+    <p>Output is displayed below:</p>
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById('output');
+
+        const log = (message) => {
+            output.innerHTML += `<span>${message}\n</span>`;
+        };
+
+        const logError = (message) => {
+            output.innerHTML += `<span class="error">${message}\n</span>`;
+        };
+
+        log('=== JavaScript Promises Basics ===');
+
+        // 1. PROMISE STATES
+        log('\n--- Understanding Promise States ---');
+
+        const promiseResolves = new Promise((resolve, reject) => {
+            log('promiseResolves: Promise created (pending state)');
+            setTimeout(() => {
+                log('promiseResolves: About to resolve');
+                resolve('Success! Promise fulfilled');
+            }, 1000);
+        });
+
+        log(`promiseResolves state: ${promiseResolves}`);
+
+        const promiseRejects = new Promise((resolve, reject) => {
+            log('promiseRejects: Promise created (pending state)');
+            setTimeout(() => {
+                log('promiseRejects: About to reject');
+                reject(new Error('Promise rejected with error'));
+            }, 1500);
+        });
+
+        // 2. HANDLING PROMISES WITH .then() and .catch()
+        log('\n--- Basic Promise Handling ---');
+
+        promiseResolves
+            .then(result => log(`promiseResolves.then(): ${result}`))
+            .catch(error => logError(`promiseResolves.catch(): ${error.message}`));
+
+        promiseRejects
+            .then(result => log(`promiseRejects.then(): ${result}`))
+            .catch(error => logError(`promiseRejects.catch(): ${error.message}`));
+
+        // 3. PROMISE CONSTRUCTOR PATTERNS
+        log('\n--- Promise Constructor Patterns ---');
+
+        const immediateResolve = Promise.resolve('Immediate success');
+        log(`immediateResolve: ${immediateResolve}`);
+        immediateResolve.then(result => log(`immediateResolve result: ${result}`));
+
+        const immediateReject = Promise.reject(new Error('Immediate failure'));
+        log(`immediateReject: ${immediateReject}`);
+        immediateReject.catch(error => logError(`immediateReject error: ${error.message}`));
+
+        // 4. CONVERTING CALLBACKS TO PROMISES
+        log('\n--- Converting Callbacks to Promises ---');
+
+        const getUserWithCallback = (userId, callback) => {
+            setTimeout(() => {
+                if (userId > 0) {
+                    callback(null, { id: userId, name: `User ${userId}` });
+                } else {
+                    callback(new Error('Invalid user ID'));
+                }
+            }, 500);
+        };
+
+        const getUserWithPromise = (userId) => {
+            return new Promise((resolve, reject) => {
+                getUserWithCallback(userId, (error, user) => {
+                    if (error) reject(error);
+                    else resolve(user);
+                });
+            });
+        };
+
+        setTimeout(() => {
+            log('Testing promisified getUserWithPromise:');
+            getUserWithPromise(1)
+                .then(user => log(`getUserWithPromise success: ${JSON.stringify(user)}`))
+                .catch(error => logError(`getUserWithPromise error: ${error.message}`));
+            getUserWithPromise(-1)
+                .then(user => log(`getUserWithPromise success: ${JSON.stringify(user)}`))
+                .catch(error => logError(`getUserWithPromise error: ${error.message}`));
+        }, 2000);
+
+        // 5. PROMISE CHAINING BASICS
+        log('\n--- Basic Promise Chaining ---');
+
+        const step1 = () => new Promise(resolve => setTimeout(() => { log('step1: Completed'); resolve('Step 1 result'); }, 300));
+        const step2 = (prev) => new Promise(resolve => setTimeout(() => { log(`step2: Completed, received: ${prev}`); resolve('Step 2 result'); }, 400));
+        const step3 = (prev) => new Promise(resolve => setTimeout(() => { log(`step3: Completed, received: ${prev}`); resolve('Step 3 result'); }, 200));
+
+        setTimeout(() => {
+            log('Starting promise chain:');
+            step1()
+                .then(step2)
+                .then(step3)
+                .then(finalResult => log(`Chain completed with: ${finalResult}`))
+                .catch(error => logError(`Chain failed with error: ${error.message}`));
+        }, 3000);
+
+        // 6. ERROR HANDLING IN CHAINS
+        log('\n--- Error Handling in Promise Chains ---');
+
+        const riskyStep = (name, successRate) => new Promise((resolve, reject) => {
+            setTimeout(() => {
+                const success = Math.random() > (1 - successRate);
+                if (success) {
+                    log(`${name}: Success`);
+                    resolve(`${name} completed`);
+                } else {
+                    logError(`${name}: Failed`);
+                    reject(new Error(`${name} failed`));
+                }
+            }, 300);
+        });
+
+        setTimeout(() => {
+            log('Starting risky promise chain:');
+            riskyStep('riskyStep1', 0.7)
+                .then(result => {
+                    log(`Risky chain: Got result1: ${result}`);
+                    return riskyStep('riskyStep2', 0.7);
+                })
+                .then(result => log(`Risky chain: All steps completed successfully! Got: ${result}`))
+                .catch(error => logError(`Risky chain: Failed at some point: ${error.message}`));
+        }, 4500);
+
+        // 7. PROMISE.FINALLY()
+        log('\n--- Promise.finally() Usage ---');
+
+        const operationWithCleanup = () => new Promise((resolve, reject) => {
+            log('operationWithCleanup: Starting operation');
+            setTimeout(() => {
+                if (Math.random() > 0.5) resolve('Operation completed successfully');
+                else reject(new Error('Operation failed'));
+            }, 1000);
+        });
+
+        setTimeout(() => {
+            log('Testing Promise.finally():');
+            operationWithCleanup()
+                .then(result => log(`Operation success: ${result}`))
+                .catch(error => logError(`Operation error: ${error.message}`))
+                .finally(() => log('Operation cleanup: This runs regardless of success or failure'));
+        }, 6000);
+
+        // 10. PRACTICAL EXAMPLE: CONFIGURATION LOADING
+        log('\n--- Practical Example: Configuration Loading ---');
+
+        const loadConfig = () => new Promise(resolve => {
+            log('loadConfig: Loading config...');
+            setTimeout(() => {
+                log('loadConfig: Config loaded');
+                resolve({ apiUrl: 'https://api.example.com', timeout: 5000 });
+            }, 800);
+        });
+
+        const validateConfig = (config) => new Promise((resolve, reject) => {
+            log('validateConfig: Validating config...');
+            setTimeout(() => {
+                if (config.apiUrl) {
+                    log('validateConfig: Config is valid');
+                    resolve(config);
+                } else {
+                    reject(new Error('Invalid configuration'));
+                }
+            }, 300);
+        });
+
+        const initApp = (config) => new Promise(resolve => {
+            log('initApp: Initializing with config...');
+            setTimeout(() => {
+                log('initApp: App initialized');
+                resolve('Application ready');
+            }, 500);
+        });
+
+        setTimeout(() => {
+            log('Starting application initialization:');
+            loadConfig()
+                .then(validateConfig)
+                .then(initApp)
+                .then(result => log(`Application startup complete: ${result}`))
+                .catch(error => logError(`Application startup failed: ${error.message}`))
+                .finally(() => log('Startup process finished (cleanup complete)'));
+        }, 10000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.outer-box {
+    border: 2px solid tomato;
+    background-color: #ffebee;
+    padding: 1rem;
+}
+.inner-box {
+    border: 2px solid mediumseagreen;
+    background-color: #e8f5e9;
+    padding: 1rem;
+    margin-top: 20px;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    margin-left: 10px;
+    /* Shorthand: margin: 20px 10px; */
+}

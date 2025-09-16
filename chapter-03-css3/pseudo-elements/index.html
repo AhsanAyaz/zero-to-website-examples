@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-elements</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 3 Examples</a>
+    <h1>CSS Pseudo-elements</h1>
+    <p>A pseudo-element is used to style specified parts of an element.</p>
+
+    <hr>
+
+    <h2>::first-line & ::first-letter</h2>
+    <p class="first-line-letter">This is a longer paragraph to demonstrate the ::first-line and ::first-letter pseudo-elements. The first line will have a unique style, and the very first letter will be even more distinct, creating a "drop cap" effect often seen in magazines.</p>
+
+    <hr>
+
+    <h2>::before & ::after</h2>
+    <p class="before-after">This paragraph uses ::before to add a decorative quote at the beginning, and ::after to add one at the end.</p>
+
+    <hr>
+
+    <h2>::marker</h2>
+    <p>The ::marker pseudo-element styles the markers of list items (e.g., bullets or numbers).</p>
+    <ul class="custom-marker">
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+    </ul>
+
+    <hr>
+
+    <h2>::selection</h2>
+    <p class="custom-selection">Try selecting the text in this paragraph. The ::selection pseudo-element allows you to style the appearance of user-selected text.</p>
+
+</body>
+</html>

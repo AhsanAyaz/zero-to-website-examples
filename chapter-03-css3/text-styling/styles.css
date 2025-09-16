@@ -1,0 +1,6 @@
+p { margin: 1rem; padding: 1rem; border: 1px solid #eee;}
+.align-center { text-align: center; }
+.decoration { text-decoration: underline; }
+.transform { text-transform: uppercase; }
+.spacing { letter-spacing: 4px; word-spacing: 10px; }
+.shadow { text-shadow: 2px 2px 5px tomato; }

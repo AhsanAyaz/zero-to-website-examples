@@ -1,0 +1,13 @@
+/* main.css */
+button {
+    background-color: tomato;
+}
+
+h1 {
+    color: yellow;
+    background-color: black;
+}
+
+p {
+    font-family: monospace;
+}

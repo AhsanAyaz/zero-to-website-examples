@@ -1,0 +1,42 @@
+body {
+    font-family: sans-serif;
+}
+
+/* ::first-line & ::first-letter */
+.first-line-letter::first-line {
+    color: #0277bd;
+    font-weight: bold;
+}
+.first-line-letter::first-letter {
+    color: #d81b60;
+    font-size: 3em;
+    font-weight: 900;
+    float: left;
+    padding-right: 5px;
+}
+
+/* ::before & ::after */
+.before-after::before {
+    content: '« ';
+    color: #6a1b9a;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.before-after::after {
+    content: ' »';
+    color: #6a1b9a;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* ::marker */
+.custom-marker li::marker {
+    color: #2e7d32;
+    font-size: 1.5em;
+}
+
+/* ::selection */
+.custom-selection::selection {
+    background-color: #fbc02d;
+    color: #212121;
+}

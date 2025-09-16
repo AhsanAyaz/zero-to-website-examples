@@ -1,0 +1,9 @@
+.box {
+    padding: 1rem;
+    margin: 1rem;
+    color: white;
+    background-color: #d81b60;
+}
+.opaque { opacity: 1; }
+.translucent { opacity: 0.5; }
+.transparent { opacity: 0.1; }

@@ -1,0 +1,29 @@
+h2 {
+    color: tomato;
+}
+
+p {
+    background-color: tomato;
+    color: white;
+}
+
+#loremParagraph {
+    background-color: rgba(255, 99, 71, 0.1);
+}
+
+.rgb-example {
+    color: rgb(255, 99, 71);
+}
+
+.hex-example {
+    background-color: #ff6347;
+    color: white;
+}
+
+.hsl-example {
+    background-color: hsl(9, 100%, 64%);
+}
+
+.hsla-example {
+    background-color: hsla(9, 100%, 64%, 0.6);
+}

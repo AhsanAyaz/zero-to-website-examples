@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: Advanced JavaScript</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+        .section h3 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .example-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .example-card a {
+            text-decoration: none;
+            color: #4299e1;
+            font-weight: 500;
+        }
+        .example-card a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #4299e1;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .back-link:hover {
+            background: #3182ce;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .note strong {
+            color: #856404;
+        }
+        .coming-soon {
+            opacity: 0.6;
+            position: relative;
+        }
+        .coming-soon::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff7043;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Main Index</a>
+    
+    <div class="header">
+        <h1>Chapter 6: Advanced JavaScript</h1>
+        <p>Asynchronous programming: Callbacks, Promises, Async/Await, and API interactions</p>
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong> These examples demonstrate advanced JavaScript concepts for asynchronous programming. Some examples may make real network requests. Open Developer Tools (F12) to see detailed console output and understand the execution flow.
+    </div>
+
+    <div class="section">
+        <h3>JavaScript Callbacks</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="callbacks-intro/index.html">Callbacks Introduction</a>
+                <p>Synchronous vs asynchronous execution, setTimeout, and callback basics</p>
+            </div>
+            <div class="example-card">
+                <a href="callback-patterns/index.html">Callback Patterns</a>
+                <p>API calls, callback hell, composition, events, and timeout handling</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>JavaScript Promises</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="promises-basics/index.html">Promises Basics</a>
+                <p>Promise states, creation, then/catch/finally, and converting callbacks</p>
+            </div>
+            <div class="example-card">
+                <a href="promise-chaining/index.html">Promise Chaining</a>
+                <p>Sequential promise operations and advanced chaining patterns</p>
+            </div>
+            <div class="example-card">
+                <a href="promise-all/index.html">Promise.all()</a>
+                <p>Parallel promise execution and handling multiple async operations</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Async/Await</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="async-await-basics/index.html">Async/Await Basics</a>
+                <p>Modern async syntax and converting promises to async/await</p>
+            </div>
+            <div class="example-card">
+                <a href="async-error-handling/index.html">Async Error Handling</a>
+                <p>Try/catch with async/await and proper error management</p>
+            </div>
+            <div class="example-card">
+                <a href="async-parallel/index.html">Async Parallel Operations</a>
+                <p>Running multiple async operations in parallel with async/await</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Comprehensive Project</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="random-users-app/index.html">Random Users List App</a>
+                <p>Complete application demonstrating callbacks, promises, and async/await with real API calls</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

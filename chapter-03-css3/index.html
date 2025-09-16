@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: CSS3 Examples</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        h1 { color: #2c3e50; }
+        .example-list {
+            list-style: none;
+            padding: 0;
+        }
+        .example-list li {
+            background: #f8f9fa;
+            margin: 1rem 0;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .example-list li:hover {
+            background: #e9ecef;
+        }
+        .example-list a {
+            display: block;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: #333;
+        }
+        .example-list a:hover {
+            text-decoration: none;
+            color: #333;
+        }
+        .example-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .example-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .back-link {
+            color: #007bff;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <a href="../" class="back-link">← Back to Home</a>
+    
+    <h1>Chapter 3: CSS3 Examples</h1>
+    
+    <ul class="example-list">
+        <li><a href="inline-css/01-inline-css-example.html"><div class="example-title">Inline CSS</div><div class="example-description">Using the style attribute directly on HTML elements.</div></a></li>
+        <li><a href="internal-css/01-internal-css-example.html"><div class="example-title">Internal CSS</div><div class="example-description">Using the &lt;style&gt; tag in the document head.</div></a></li>
+        <li><a href="external-css/01-external-css-example.html"><div class="example-title">External CSS</div><div class="example-description">Linking to a separate .css file.</div></a></li>
+        <li><a href="classes-vs-ids/index.html"><div class="example-title">Classes vs. IDs</div><div class="example-description">Understanding the difference between .class and #id selectors.</div></a></li>
+        <li><a href="selectors/index.html"><div class="example-title">Selectors</div><div class="example-description">Grouping, Universal, and Combination selectors.</div></a></li>
+        <li><a href="pseudo-classes/index.html"><div class="example-title">Pseudo-classes</div><div class="example-description">Styling elements based on their state (e.g., :hover, :focus).</div></a></li>
+        <li><a href="pseudo-elements/index.html"><div class="example-title">Pseudo-elements</div><div class="example-description">Styling specific parts of an element (e.g., ::first-line, ::before).</div></a></li>
+        <li><a href="colors-and-backgrounds/01-css-colors.html"><div class="example-title">Colors</div><div class="example-description">Exploring different color formats like RGB, Hex, and HSL.</div></a></li>
+        <li><a href="borders/index.html"><div class="example-title">Borders</div><div class="example-description">Styling element borders with width, style, color, and radius.</div></a></li>
+        <li><a href="margins/index.html"><div class="example-title">Margins</div><div class="example-description">Controlling the space outside of an element.</div></a></li>
+        <li><a href="padding/index.html"><div class="example-title">Padding</div><div class="example-description">Controlling the space inside of an element.</div></a></li>
+        <li><a href="box-model/index.html"><div class="example-title">Box Model</div><div class="example-description">Understanding the content, padding, border, and margin structure.</div></a></li>
+        <li><a href="opacity/index.html"><div class="example-title">Opacity</div><div class="example-description">Controlling the transparency of an element.</div></a></li>
+        <li><a href="text-styling/index.html"><div class="example-title">Text Styling</div><div class="example-description">Formatting text with alignment, decoration, transform, and shadow.</div></a></li>
+        <li><a href="display-visibility/index.html"><div class="example-title">Display & Visibility</div><div class="example-description">Hiding elements and changing their layout behavior.</div></a></li>
+        <li><a href="fonts/index.html"><div class="example-title">Fonts</div><div class="example-description">Applying custom fonts and styling font properties.</div></a></li>
+    </ul>
+</body>
+</html>

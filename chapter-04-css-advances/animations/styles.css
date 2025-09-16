@@ -1,0 +1,65 @@
+body {
+    font-family: sans-serif;
+}
+
+.box {
+    width: 150px;
+    height: 150px;
+    background-color: #673ab7;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem;
+    border-radius: 8px;
+}
+
+/* Simple from/to animation */
+@keyframes slide-in {
+    from {
+        transform: translateX(-200px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.simple-animation {
+    animation-name: slide-in;
+    animation-duration: 2s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+/* More detailed multi-step animation */
+@keyframes myAnimation {
+    0% {
+        background-color: #673ab7;
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        background-color: #2196f3;
+        transform: scale(1.2) rotate(90deg);
+    }
+    50% {
+        background-color: #009688;
+        transform: scale(1) rotate(180deg);
+    }
+    75% {
+        background-color: #ffc107;
+        transform: scale(1.2) rotate(270deg);
+    }
+    100% {
+        background-color: #673ab7;
+        transform: scale(1) rotate(360deg);
+    }
+}
+
+.detailed-animation {
+    animation-name: myAnimation;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}

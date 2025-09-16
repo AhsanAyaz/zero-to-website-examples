@@ -1,0 +1,40 @@
+* {
+    box-sizing: border-box;
+}
+
+.main-heading {
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.column {
+    flex: 25%;
+    max-width: 25%;
+    padding: 4px;
+}
+
+.column img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 4px;
+}
+
+/* Responsive design for tablets and smaller devices */
+@media screen and (max-width: 800px) {
+    .column {
+        flex: 50%;
+        max-width: 50%;
+    }
+}
+
+/* Responsive design for mobile phones */
+@media screen and (max-width: 600px) {
+    .column {
+        flex: 100%;
+        max-width: 100%;
+    }
+}

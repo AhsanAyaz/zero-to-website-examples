@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Examples</title>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>HTML Images (img)</h1>
+    <p>The <code>&lt;img&gt;</code> tag is used to embed images in an HTML page.</p>
+
+    <hr>
+
+    <h3>Basic Image</h3>
+    <p>The <code>src</code> attribute specifies the path to the image. The <code>alt</code> attribute provides alternate text for accessibility.</p>
+    <img 
+        src="https://avatars.githubusercontent.com/u/9844254?v=4" 
+        alt="Ahsan's Github Avatar"
+        title="This is a tooltip from the title attribute">
+
+    <h3>Controlling Size</h3>
+    <p>You can control the size using <code>width</code> and <code>height</code> attributes or with CSS.</p>
+    <img 
+        src="https://avatars.githubusercontent.com/u/9844254?v=4" 
+        alt="Ahsan's Github Avatar"
+        width="200">
+    
+    <p>Using style attribute (distorted example):</p>
+    <img 
+        src="https://avatars.githubusercontent.com/u/9844254?v=4" 
+        alt="Ahsan's Github Avatar"
+        style="width: 200px; height: 100px;">
+
+    <h3>Clickable Image (Link)</h3>
+    <p>To make an image a link, wrap it in an <code>&lt;a&gt;</code> tag.</p>
+    <a href="https://github.com/ahsanayaz" target="_blank">
+        <img 
+            style="width: 200px;"
+            alt="Ahsan's Github Avatar" 
+            src="https://avatars.githubusercontent.com/u/9844254?v=4"
+        >
+    </a>
+
+    <h3>Broken Image</h3>
+    <p>If the image cannot be displayed, the value of the <code>alt</code> attribute is displayed.</p>
+    <img 
+        alt="This text is displayed because the image link is broken." 
+        src="https://z-avatars.githubusercontent.com/u/9844254?v=4"
+    >
+</body>
+</html>

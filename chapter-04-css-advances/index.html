@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: CSS Advances</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        h1 { color: #2c3e50; }
+        .example-list {
+            list-style: none;
+            padding: 0;
+        }
+        .example-list li {
+            background: #f8f9fa;
+            margin: 1rem 0;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .example-list li:hover {
+            background: #e9ecef;
+        }
+        .example-list a {
+            display: block;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: #333;
+        }
+        .example-list a:hover {
+            text-decoration: none;
+            color: #333;
+        }
+        .example-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .example-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .back-link {
+            color: #007bff;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <a href="../" class="back-link">← Back to Home</a>
+    
+    <h1>Chapter 4: Advanced CSS Examples</h1>
+    
+    <ul class="example-list">
+        <li><a href="flexbox/01-boxes-before-flex.html"><div class="example-title">Flexbox - Before Flex</div><div class="example-description">The default layout of block elements before applying Flexbox.</div></a></li>
+        <li><a href="flexbox/02-basic-flexbox.html"><div class="example-title">Flexbox - Basic</div><div class="example-description">Introduction to display: flex and the main axis.</div></a></li>
+        <li><a href="flexbox/03-flex-wrap.html"><div class="example-title">Flexbox - Wrapping</div><div class="example-description">Controlling item wrapping with flex-wrap.</div></a></li>
+        <li><a href="flexbox/04-flex-direction-column.html"><div class="example-title">Flexbox - Direction</div><div class="example-description">Changing the main axis with flex-direction.</div></a></li>
+        <li><a href="flexbox/05-perfect-centering.html"><div class="example-title">Flexbox - Centering</div><div class="example-description">Achieving perfect horizontal and vertical centering.</div></a></li>
+        <li><a href="grid/01-simple-grid.html"><div class="example-title">Grid - Simple Layout</div><div class="example-description">Creating a basic two-dimensional grid.</div></a></li>
+        <li><a href="css-variables/01-css-variables.html"><div class="example-title">CSS Variables</div><div class="example-description">Using custom properties for maintainable styles.</div></a></li>
+        <li><a href="media-queries/index.html"><div class="example-title">Media Queries</div><div class="example-description">Creating responsive layouts with breakpoints.</div></a></li>
+        <li><a href="transforms/index.html"><div class="example-title">2D Transforms</div><div class="example-description">Applying translate, rotate, scale, and skew.</div></a></li>
+        <li><a href="animations/index.html"><div class="example-title">Animations</div><div class="example-description">Creating keyframe animations.</div></a></li>
+        <li><a href="flexbox-gallery-activity/index.html"><div class="example-title">Activity: Responsive Flexbox Gallery</div><div class="example-description">A hands-on project building a responsive image gallery.</div></a></li>
+        <li><a href="figma-landing-page-activity/index.html"><div class="example-title">Activity: Figma to HTML</div><div class="example-description">A hands-on project building a landing page from a Figma design.</div></a></li>
+    </ul>
+</body>
+</html>

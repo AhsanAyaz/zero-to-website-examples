@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resizable Viewer: Responsive Flex Gallery</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 2rem;
+        }
+        .resizable-iframe-container {
+            resize: horizontal;
+            overflow: auto;
+            border: 3px solid #00796b;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 1200px;
+            height: 800px;
+            margin: 1rem auto;
+            padding: 1rem;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .instructions {
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+        }
+        .back-link {
+            color: #007bff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Chapter 4 Examples</a>
+    <div class="instructions">
+        <p>Drag the bottom-right corner of the green container to resize the viewport and see the gallery columns adjust.</p>
+    </div>
+    <div class="resizable-iframe-container">
+        <iframe src="./responsive-gallery.html"></iframe>
+    </div>
+</body>
+</html>

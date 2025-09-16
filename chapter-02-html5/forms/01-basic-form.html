@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic HTML Form</title>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>Basic HTML Form</h1>
+    <p>This example covers the basic elements of an HTML form, including labels, inputs, textarea, and the submit button.</p>
+
+    <hr>
+
+    <h3>Ask me a question</h3>
+    <form action="https://www.w3schools.com/action_page.php" method="GET" target="_blank">
+        <label for="firstName">First name:</label>
+        <br>
+        <input type="text" id="firstName" name="first-name" required placeholder="Enter your first name">
+        <br>
+        <br>
+
+        <label for="lastName">Last name:</label>
+        <br>
+        <input type="text" id="lastName" name="last-name" placeholder="Enter your last name">
+        <br>
+        <br>
+
+        <label for="questionBox">Question:</label>
+        <br>
+        <textarea id="questionBox" name="question" required></textarea>
+        <br>
+        <br>
+        
+        <input type="submit" value="Send Question">
+    </form>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Default styles for larger screens */
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background-color: #4a47a3;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 3fr; /* One column for aside, three for main content */
+    gap: 16px;
+    padding: 16px;
+}
+
+.content aside {
+    grid-row: 1 / span 2; /* Aside spans two rows vertically */
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
+}
+
+.content .projects, .content .area {
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
+}
+
+/* --- Tablet Breakpoint --- */
+/* On screens 960px or less, stack aside on top */
+@media screen and (max-width: 960px) {
+    .content {
+        grid-template-columns: 1fr 1fr; /* Change to two equal columns */
+    }
+
+    .content aside {
+        grid-column: span 2; /* Make the aside span both columns */
+        grid-row: span 1;    /* Reset the row span to 1 */
+    }
+}
+
+/* --- Mobile Breakpoint --- */
+/* On screens 510px or less, stack everything in a single column */
+@media screen and (max-width: 510px) {
+    .content {
+        grid-template-columns: 1fr; /* Change to a single column layout */
+    }
+
+    .content aside {
+        grid-column: span 1; /* Reset the column span to 1 */
+    }
+}

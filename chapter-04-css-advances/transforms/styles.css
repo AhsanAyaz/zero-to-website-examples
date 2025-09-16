@@ -1,0 +1,36 @@
+body {
+    font-family: sans-serif;
+}
+
+.container {
+    margin: 2rem;
+    border: 1px solid #ccc;
+    padding: 1rem;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: #2196f3;
+    transition: transform 0.5s ease-in-out;
+}
+
+.translate:hover {
+    transform: translate(50px, 20px);
+}
+
+.rotate:hover {
+    transform: rotate(45deg);
+}
+
+.scale:hover {
+    transform: scale(1.5);
+}
+
+.skew:hover {
+    transform: skew(20deg, 10deg);
+}
+
+.combo:hover {
+    transform: translate(20px, 10px) rotate(20deg) scale(1.2);
+}

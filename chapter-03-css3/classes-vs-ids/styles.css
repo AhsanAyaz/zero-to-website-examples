@@ -1,0 +1,41 @@
+/* General Styles */
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+/* ID Selector */
+/* This style applies ONLY to the element with id="mainStatement" */
+#mainStatement {
+    font-family: monospace;
+    border: 2px solid mediumseagreen;
+    padding: 16px;
+    border-radius: 4px;
+    background-color: #e8f5e9;
+}
+
+/* Class Selector */
+/* This style can be applied to ANY element with class="highlight-box" */
+.highlight-box {
+    background-color: #fffde7;
+    border: 2px solid #fbc02d;
+    padding: 16px;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+p {
+    padding: 16px;
+    border-radius: 4px;
+}
+.technical-skills {
+    border: 1px solid red;
+}
+.non-tech-skills {
+    border: 1px dashed blue;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Media Queries</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles for the resizer */
+        body {
+            margin: 0;
+            padding: 1rem;
+            font-family: sans-serif;
+        }
+        .resizable-container {
+            display: flex;
+            border: 3px solid #4a47a3;
+            border-radius: 8px;
+            height: 600px;
+            min-width: 300px;
+            max-width: 1200px;
+            margin: 1rem auto;
+        }
+        .content-panel {
+            flex-grow: 1;
+            width: 100%; /* Start at full width */
+            overflow: auto;
+            padding: 1rem;
+        }
+        .resizer {
+            flex-basis: 10px;
+            flex-shrink: 0;
+            background-color: #e0e0e0;
+            cursor: col-resize;
+            border-left: 2px solid #4a47a3;
+        }
+        .instructions {
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 4 Examples</a>
+    <div class="instructions">
+        <p>Drag the vertical bar to resize the container and see the media queries in action.</p>
+    </div>
+
+    <div class="resizable-container" id="resizableContainer">
+        <div class="content-panel">
+            <header>
+                <h1>Responsive Layout with Media Queries</h1>
+                <p>The layout inside this box will change at 960px and 510px widths.</p>
+            </header>
+            <main class="content">
+                <aside>
+                    <h2>Aside</h2>
+                    <p>This is the sidebar content.</p>
+                </aside>
+                <section class="projects">
+                    <h2>Projects</h2>
+                    <p>Main project content goes here.</p>
+                </section>
+                <section class="area">
+                    <h2>Area</h2>
+                    <p>Additional content area.</p>
+                </section>
+            </main>
+        </div>
+        <div class="resizer" id="dragMe"></div>
+    </div>
+
+    <script>
+        const resizer = document.getElementById('dragMe');
+        const container = document.getElementById('resizableContainer');
+
+        resizer.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            window.addEventListener('mousemove', resize);
+            window.addEventListener('mouseup', stopResize);
+        });
+
+        function resize(e) {
+            // Set the width of the container based on the mouse position relative to the viewport start
+            const newWidth = e.clientX - container.getBoundingClientRect().left;
+            container.style.width = newWidth + 'px';
+        }
+
+        function stopResize() {
+            window.removeEventListener('mousemove', resize);
+        }
+    </script>
+</body>
+</html>

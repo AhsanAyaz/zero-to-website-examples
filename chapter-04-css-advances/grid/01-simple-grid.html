@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CSS Grid</title>
+    <style>
+        .box {
+            background-color: tomato;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+
+        #boxSection {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 3fr 2fr 1fr;
+            gap: 4px;
+            resize: horizontal;
+            overflow: auto;
+            border: 2px dashed #667eea;
+            padding: 1rem;
+            max-width: 100%;
+            width: 800px;
+        }
+
+        #boxSection .box:first-child {
+            grid-column-start: 1;
+            grid-column-end: 4;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simple CSS Grid Layout</h2>
+    <section id="boxSection">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+        <div class="box">9</div>
+    </section>
+</body>
+</html>

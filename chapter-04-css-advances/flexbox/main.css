@@ -1,0 +1,13 @@
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: tomato;
+    color: white;
+    text-align: center;
+    line-height: 100px;
+    border: 1px solid #333;
+}
+
+.boxes {
+    display: flex;
+}

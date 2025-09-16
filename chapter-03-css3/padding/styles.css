@@ -1,0 +1,13 @@
+.outer-box {
+    border: 2px solid tomato;
+    background-color: #ffebee;
+}
+.inner-box {
+    border: 2px solid mediumseagreen;
+    background-color: #e8f5e9;
+    padding-top: 20px;
+    padding-right: 10px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    /* Shorthand: padding: 20px 10px; */
+}

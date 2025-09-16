@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal & Grouping Selectors</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 3 Examples</a>
+    <h1>Universal, Grouping, and Combination Selectors</h1>
+
+    <hr>
+
+    <div class="example-container">
+        <h2>Grouping Selector (h2, h3, button)</h2>
+        <h3>This h3 is also styled.</h3>
+        <p>This paragraph is not affected by the grouping selector.</p>
+        <button>Styled Button</button>
+    </div>
+
+    <hr>
+
+    <div class="example-container">
+        <h2>Combination Selectors</h2>
+        
+        <div class="descendant">
+            <h4>Descendant Selector (div p)</h4>
+            <p>This paragraph is a descendant of the div and is styled.</p>
+            <article>
+                <p>This paragraph is also a descendant and is styled.</p>
+            </article>
+        </div>
+
+        <div class="child">
+            <h4>Child Selector (div > p)</h4>
+            <p>This paragraph is a direct child of the div and is styled.</p>
+            <article>
+                <p>This paragraph is NOT a direct child and is NOT styled.</p>
+            </article>
+        </div>
+
+        <div class="adjacent-sibling">
+            <h4>Adjacent Sibling Selector (h4 + p)</h4>
+            <p>This paragraph immediately follows the h4 and is styled.</p>
+            <p>This second paragraph is not styled by the adjacent selector.</p>
+        </div>
+
+        <div class="general-sibling">
+            <h4>General Sibling Selector (h4 ~ p)</h4>
+            <p>This paragraph is a sibling of the h4 and is styled.</p>
+            <p>This second paragraph is also a sibling and is also styled.</p>
+        </div>
+    </div>
+
+</body>
+</html>

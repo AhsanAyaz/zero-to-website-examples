@@ -1,0 +1,18 @@
+body {
+    font-family: sans-serif;
+}
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+.font-lobster {
+    font-family: 'Lobster', cursive;
+}
+.font-bold {
+    font-weight: 700; /* or bold */
+}
+.font-italic {
+    font-style: italic;
+}
+.font-large {
+    font-size: 24px; /* or 1.5rem, etc. */
+}

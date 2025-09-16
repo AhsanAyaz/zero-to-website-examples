@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async/Await Parallel Operations</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .controls {
+            margin-bottom: 1rem;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #output {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Async/Await Parallel Operations</h1>
+    <p>This example demonstrates running multiple asynchronous operations in parallel with <code>async/await</code> and <code>Promise.all()</code>.</p>
+    <div class="controls">
+        <button id="runBtn">Run Parallel Operations</button>
+    </div>
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById('output');
+
+        const log = (message) => {
+            output.innerHTML += `<span>${message}\n</span>`;
+        };
+
+        const requestMathsBook = () => {
+            return new Promise((resolve, reject) => {
+                log("Requesting Maths book (2.5s)...");
+                setTimeout(() => resolve('Maths Book'), 2500);
+            });
+        };
+
+        const requestPhysicsBook = () => {
+            return new Promise((resolve, reject) => {
+                log("Requesting Physics book (1s)...");
+                setTimeout(() => resolve('Physics Book'), 1000);
+            });
+        };
+
+        const doHomeworkParallel = async () => {
+            output.innerHTML = '';
+            log("Starting parallel homework...");
+            console.time('executing parallel');
+
+            const [mathsBook, physicsBook] = await Promise.all([
+                requestMathsBook(),
+                requestPhysicsBook()
+            ]);
+
+            log(`Received the math book: ${mathsBook}`);
+            log("Look at homework instructions for Maths.");
+            log("Write in the notebook for Maths.");
+
+            log(`Received the physics book: ${physicsBook}`);
+            log("Look at homework instructions for Physics.");
+            log("Write in the notebook for Physics.");
+
+            console.timeEnd('executing parallel');
+            log("Finished homework");
+            log("Total execution time is logged in the browser console (determined by the longest promise).");
+        };
+
+        document.getElementById('runBtn').addEventListener('click', doHomeworkParallel);
+    </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero to Website - Interactive Code Examples</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .chapter-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .chapter-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .chapter-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chapter-stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .chapter-stat {
+            text-align: center;
+        }
+        
+        .chapter-stat-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .coming-soon {
+            opacity: 0.6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon::before {
+            content: 'Coming Soon';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(135deg, #ffa726 0%, #ff7043 100%);
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .features-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .get-started {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .chapters-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🌟 Zero to Website</h1>
+            <p>Interactive Code Examples & Demonstrations</p>
+            <p style="font-size: 1rem; color: #888;">Transform static learning into hands-on experience</p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number">82+</span>
+                    <span>Code Examples</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <span>Chapters</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span>Self-Contained</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">0</span>
+                    <span>Dependencies</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapters-grid">
+            <a href="chapter-02-html5/" class="chapter-card">
+                <div class="chapter-number">2</div>
+                <div class="chapter-title">HTML5 Fundamentals</div>
+                <div class="chapter-description">
+                    Master the building blocks of the web with runnable HTML examples. From your first web page to semantic markup and text formatting.
+                </div>
+                <div class="chapter-stats">
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">14</div>
+                        <div class="chapter-stat-label">Examples</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">15+</div>
+                        <div class="chapter-stat-label">Concepts</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">Ready</div>
+                        <div class="chapter-stat-label">Status</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="chapter-03-css3/" class="chapter-card">
+                <div class="chapter-number">3</div>
+                <div class="chapter-title">CSS3 Styling</div>
+                <div class="chapter-description">
+                    Transform your HTML with beautiful styles and colors. Learn CSS methods, selectors, and color systems.
+                </div>
+                <div class="chapter-stats">
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">18</div>
+                        <div class="chapter-stat-label">Examples</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">15+</div>
+                        <div class="chapter-stat-label">Concepts</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">Ready</div>
+                        <div class="chapter-stat-label">Status</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="chapter-04-css-advances/" class="chapter-card">
+                <div class="chapter-number">4</div>
+                <div class="chapter-title">CSS Advances</div>
+                <div class="chapter-description">
+                    Advanced CSS techniques including Flexbox, Grid, Variables, and modern layout methods for responsive design.
+                </div>
+                <div class="chapter-stats">
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">9</div>
+                        <div class="chapter-stat-label">Examples</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">12+</div>
+                        <div class="chapter-stat-label">Concepts</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">Ready</div>
+                        <div class="chapter-stat-label">Status</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="chapter-05-javascript/" class="chapter-card">
+                <div class="chapter-number">5</div>
+                <div class="chapter-title">JavaScript Fundamentals</div>
+                <div class="chapter-description">
+                    Complete JavaScript programming: operators, data types, strings, numbers, arrays, objects, loops, classes, and DOM.
+                </div>
+                <div class="chapter-stats">
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">31</div>
+                        <div class="chapter-stat-label">Examples</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">50+</div>
+                        <div class="chapter-stat-label">Concepts</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">Ready</div>
+                        <div class="chapter-stat-label">Status</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="chapter-06-advanced-javascript/" class="chapter-card">
+                <div class="chapter-number">6</div>
+                <div class="chapter-title">Advanced JavaScript</div>
+                <div class="chapter-description">
+                    Asynchronous programming with callbacks, promises, async/await, and real-world API interactions.
+                </div>
+                <div class="chapter-stats">
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">10</div>
+                        <div class="chapter-stat-label">Examples</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">25+</div>
+                        <div class="chapter-stat-label">Concepts</div>
+                    </div>
+                    <div class="chapter-stat">
+                        <div class="chapter-stat-number">Ready</div>
+                        <div class="chapter-stat-label">Status</div>
+                    </div>
+                </div>
+            </a>
+
+            
+        </div>
+
+        <div class="features-section">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 1rem;">What You'll Find</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-title">Book Examples</div>
+                    <div>Exact HTML code examples from the "Zero to Website" book</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Progressive Learning</div>
+                    <div>Examples follow the book's logical progression</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">Live Results</div>
+                    <div>See exactly how each code example renders in the browser</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Self-Contained</div>
+                    <div>No external dependencies - works completely offline</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Easy to Run</div>
+                    <div>Simple HTML files you can open directly or serve locally</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">Focused Content</div>
+                    <div>Pure examples without extra explanations or distractions</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="get-started">
+            <h2 style="margin-bottom: 1rem;">Ready to Start Learning?</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">See the book's HTML examples come to life in your browser</p>
+            <a href="chapter-02-html5/" class="cta-button">Start with HTML5 →</a>
+        </div>
+
+        <div class="footer">
+            <p>📚 Code examples from "Zero to Website" by Muhammad Ahsan Ayaz</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">
+                Serve with: <code>npm run serve:examples</code>
+            </p>
+        </div>
+    </div>
+</body>
+</html>ml>tml>

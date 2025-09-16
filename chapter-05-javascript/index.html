@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: JavaScript Fundamentals</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+        .section h3 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .example-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .example-card a {
+            text-decoration: none;
+            color: #4299e1;
+            font-weight: 500;
+        }
+        .example-card a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #4299e1;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .back-link:hover {
+            background: #3182ce;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .note strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Main Index</a>
+    
+    <div class="header">
+        <h1>Chapter 5: JavaScript Fundamentals</h1>
+        <p>Learn programming with JavaScript: variables, functions, and interactivity</p>
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong> These examples demonstrate core JavaScript concepts. Open Developer Tools (F12) to see console output, and interact with prompts and alerts as they appear.
+    </div>
+
+    <div class="section">
+        <h3>JavaScript Fundamentals</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="js-intro/index.html">JavaScript Introduction</a>
+                <p>Basic HTML structure for JavaScript experimentation</p>
+            </div>
+            <div class="example-card">
+                <a href="statements/index.html">JavaScript Statements</a>
+                <p>Understanding statements, variables, and DOM manipulation</p>
+            </div>
+            <div class="example-card">
+                <a href="syntax/index.html">JavaScript Syntax</a>
+                <p>Variable declarations, expressions, and syntax rules</p>
+            </div>
+            <div class="example-card">
+                <a href="variables/index.html">JavaScript Variables</a>
+                <p>var, let, and const - understanding variable types</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Core JavaScript Concepts</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="comments/index.html">JavaScript Comments</a>
+                <p>Single-line and multi-line comments in JavaScript</p>
+            </div>
+            <div class="example-card">
+                <a href="arithmetic-operators/index.html">Arithmetic Operators</a>
+                <p>+, -, *, /, %, **, ++, -- operators</p>
+            </div>
+            <div class="example-card">
+                <a href="assignment-operators/index.html">Assignment Operators</a>
+                <p>+=, -=, *=, /=, %=, **= compound assignment</p>
+            </div>
+            <div class="example-card">
+                <a href="comparison-operators/index.html">Comparison Operators</a>
+                <p>&lt;, &gt;, ==, ===, !=, !== operators</p>
+            </div>
+            <div class="example-card">
+                <a href="data-types/index.html">JavaScript Data Types</a>
+                <p>Primitive and structural data types with typeof</p>
+            </div>
+            <div class="example-card">
+                <a href="functions/index.html">JavaScript Functions</a>
+                <p>Function declaration, parameters, return values, scope</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Data Types & String/Number Operations</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="strings/index.html">JavaScript Strings</a>
+                <p>String methods, slicing, searching, and template literals</p>
+            </div>
+            <div class="example-card">
+                <a href="numbers/index.html">JavaScript Numbers</a>
+                <p>Number formatting, conversion, precision, and validation</p>
+            </div>
+            <div class="example-card">
+                <a href="booleans/index.html">JavaScript Booleans</a>
+                <p>Boolean values, truthy/falsy concepts, and logical operations</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Data Structures & Control Flow</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="arrays/index.html">JavaScript Arrays</a>
+                <p>Creating, accessing, and modifying arrays</p>
+            </div>
+            <div class="example-card">
+                <a href="array-methods/index.html">JavaScript Array Methods</a>
+                <p>Advanced array operations: map, filter, reduce, splice</p>
+            </div>
+            <div class="example-card">
+                <a href="objects/index.html">JavaScript Objects</a>
+                <p>Object creation, properties, methods, and nested objects</p>
+            </div>
+            <div class="example-card">
+                <a href="if-else/index.html">JavaScript If-Else</a>
+                <p>Conditional logic, comparisons, and decision making</p>
+            </div>
+            <div class="example-card">
+                <a href="for-loops/index.html">JavaScript For Loops</a>
+                <p>Iteration, array processing, and loop patterns</p>
+            </div>
+            <div class="example-card">
+                <a href="while-loop/index.html">JavaScript While Loop</a>
+                <p>While loops, conditions, and practical applications</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Advanced JavaScript Concepts</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="classes/index.html">JavaScript Classes</a>
+                <p>Class syntax, constructors, methods, and inheritance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Interactive JavaScript</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="dialogs/index.html">JavaScript Dialogs</a>
+                <p>Using alert() to display messages to users</p>
+            </div>
+            <div class="example-card">
+                <a href="calculator/index.html">Basic Calculator</a>
+                <p>Simple calculator using prompt() and basic arithmetic</p>
+            </div>
+            <div class="example-card">
+                <a href="switch-case/index.html">Switch Case Calculator</a>
+                <p>Enhanced calculator using switch-case statements</p>
+            </div>
+            <div class="example-card">
+                <a href="dom/index.html">DOM Manipulation</a>
+                <p>Selecting elements, changing content, handling events</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Advanced JavaScript Concepts</h3>
+        <div class="examples">
+            <div class="example-card">
+                <a href="do-while/index.html">Do-While Loop</a>
+                <p>Loops that execute at least once before checking condition</p>
+            </div>
+            <div class="example-card">
+                <a href="break-continue/index.html">Break and Continue</a>
+                <p>Control flow statements to exit or skip loop iterations</p>
+            </div>
+            <div class="example-card">
+                <a href="regex/index.html">Regular Expressions</a>
+                <p>Pattern matching and text processing with regex</p>
+            </div>
+            <div class="example-card">
+                <a href="dates/index.html">Date Objects</a>
+                <p>Working with dates, times, and date arithmetic</p>
+            </div>
+            <div class="example-card">
+                <a href="math/index.html">Math Operations</a>
+                <p>Mathematical functions, constants, and calculations</p>
+            </div>
+            <div class="example-card">
+                <a href="hoisting/index.html">JavaScript Hoisting</a>
+                <p>Understanding variable and function hoisting behavior</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

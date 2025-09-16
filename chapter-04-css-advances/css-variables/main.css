@@ -1,0 +1,25 @@
+:root {
+  --primary-text: #333;
+  --bg-primary: tomato;
+  --text-elem-padding: 2px 4px;
+}
+
+/* Styling for the anchor tag */
+a {
+  background-color: var(--bg-primary);
+  padding: var(--text-elem-padding);
+}
+
+/* Styling for the span tag */
+span {
+  background-color: var(--bg-primary);
+  padding: var(--text-elem-padding);
+  color: var(--primary-text);
+}
+
+@media all and (max-width: 960px) {
+  :root {
+    --bg-primary: rgb(90, 224, 181); /* A greenish color */
+    --text-elem-padding: 20px;
+  }
+}

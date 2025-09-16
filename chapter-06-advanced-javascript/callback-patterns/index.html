@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback Patterns and API Calls</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        #output {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Callback Patterns and API Calls</h1>
+    <p>Output is displayed below:</p>
+    <pre id="output"></pre>
+
+    <script>
+        const output = document.getElementById('output');
+
+        const log = (message) => {
+            output.innerHTML += `<span>${message}\n</span>`;
+        };
+
+        const logError = (message) => {
+            output.innerHTML += `<span class="error">${message}\n</span>`;
+        };
+
+        log('=== Callback Patterns and API Calls ===');
+
+        // 1. SIMULATED API CALLS WITH CALLBACKS
+        log('\n--- Simulated API Calls ---');
+
+        const getUserFromAPI = (userId, callback) => {
+            log(`getUserFromAPI: Fetching user ${userId}`);
+            setTimeout(() => {
+                if (userId === 1) {
+                    const userData = { id: 1, name: 'John Doe', email: 'john@example.com', role: 'developer' };
+                    callback(null, userData);
+                } else if (userId === 404) {
+                    callback(new Error('User not found'));
+                } else {
+                    const userData = { id: userId, name: `User ${userId}`, email: `user${userId}@example.com`, role: 'user' };
+                    callback(null, userData);
+                }
+            }, Math.random() * 1000 + 500);
+        };
+
+        const fetchAndDisplayUser = (userId) => {
+            log(`fetchAndDisplayUser: Starting fetch for user ${userId}`);
+            getUserFromAPI(userId, (error, user) => {
+                if (error) {
+                    logError(`fetchAndDisplayUser: Error for user ${userId}: ${error.message}`);
+                } else {
+                    log(`fetchAndDisplayUser: Success for user ${userId}: ${JSON.stringify(user)}`);
+                }
+            });
+        };
+
+        log('Fetching users 1, 2, and 404...');
+        fetchAndDisplayUser(1);
+        fetchAndDisplayUser(2);
+        fetchAndDisplayUser(404);
+
+        // 2. REAL API CALL WITH FETCH
+        log('\n--- Real API Call Example ---');
+
+        const getUserFromRealAPI = (callback) => {
+            log('getUserFromRealAPI: Making real API call');
+            if (typeof fetch !== 'undefined') {
+                fetch('https://jsonplaceholder.typicode.com/users/1')
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        return response.json();
+                    })
+                    .then(data => {
+                        log('getUserFromRealAPI: API call successful');
+                        callback(null, data);
+                    })
+                    .catch(error => {
+                        logError('getUserFromRealAPI: API call failed');
+                        callback(error);
+                    });
+            } else {
+                log('getUserFromRealAPI: Fetch not available, using simulation');
+                setTimeout(() => callback(null, { id: 1, name: 'Simulated User', email: 'simulated@example.com' }), 1000);
+            }
+        };
+
+        setTimeout(() => {
+            getUserFromRealAPI((error, user) => {
+                if (error) {
+                    logError(`Real API call error: ${error.message}`);
+                } else {
+                    log(`Real API call success: ${JSON.stringify(user)}`);
+                }
+            });
+        }, 2000);
+
+        // 3. CALLBACK HELL DEMONSTRATION
+        log('\n--- Callback Hell Example ---');
+
+        const step1 = (callback) => {
+            log('Step 1: Initialize system');
+            setTimeout(() => callback(null, 'System initialized'), 200);
+        };
+        const step2 = (previousResult, callback) => {
+            log('Step 2: Load configuration');
+            setTimeout(() => callback(null, `${previousResult} -> Config loaded`), 300);
+        };
+        const step3 = (previousResult, callback) => {
+            log('Step 3: Connect to database');
+            setTimeout(() => callback(null, `${previousResult} -> DB connected`), 400);
+        };
+        const step4 = (previousResult, callback) => {
+            log('Step 4: Load user data');
+            setTimeout(() => callback(null, `${previousResult} -> User data loaded`), 250);
+        };
+
+        const runCallbackHell = () => {
+            log('runCallbackHell: Starting nested operations');
+            step1((error1, result1) => {
+                if (error1) return logError(`Error in step 1: ${error1}`);
+                step2(result1, (error2, result2) => {
+                    if (error2) return logError(`Error in step 2: ${error2}`);
+                    step3(result2, (error3, result3) => {
+                        if (error3) return logError(`Error in step 3: ${error3}`);
+                        step4(result3, (error4, result4) => {
+                            if (error4) return logError(`Error in step 4: ${error4}`);
+                            log(`runCallbackHell: Final result: ${result4}`);
+                        });
+                    });
+                });
+            });
+        };
+
+        setTimeout(runCallbackHell, 3000);
+
+        // 4. CALLBACK COMPOSITION PATTERNS
+        log('\n--- Callback Composition Patterns ---');
+
+        const compose = (...functions) => (initialValue, callback) => {
+            let index = 0;
+            const next = (error, value) => {
+                if (error) return callback(error);
+                if (index >= functions.length) return callback(null, value);
+                const currentFunction = functions[index++];
+                currentFunction(value, next);
+            };
+            next(null, initialValue);
+        };
+
+        const addPrefix = (value, callback) => setTimeout(() => callback(null, `PREFIX_${value}`), 100);
+        const addSuffix = (value, callback) => setTimeout(() => callback(null, `${value}_SUFFIX`), 150);
+        const toUpperCase = (value, callback) => setTimeout(() => callback(null, value.toUpperCase()), 50);
+
+        const processString = compose(addPrefix, addSuffix, toUpperCase);
+
+        setTimeout(() => {
+            log('Testing callback composition...');
+            processString('hello', (error, result) => {
+                if (error) {
+                    logError(`Composition error: ${error}`);
+                } else {
+                    log(`Composition result: ${result}`);
+                }
+            });
+        }, 5000);
+
+        // 5. EVENT-STYLE CALLBACKS
+        log('\n--- Event-Style Callbacks ---');
+
+        class EventEmitter {
+            constructor() { this.events = {}; }
+            on(eventName, callback) {
+                if (!this.events[eventName]) this.events[eventName] = [];
+                this.events[eventName].push(callback);
+            }
+            emit(eventName, ...args) {
+                if (this.events[eventName]) {
+                    this.events[eventName].forEach(callback => callback(...args));
+                }
+            }
+        }
+
+        const dataProcessor = new EventEmitter();
+        dataProcessor.on('start', (taskName) => log(`EventEmitter: Processing started for ${taskName}`));
+        dataProcessor.on('progress', (taskName, percent) => log(`EventEmitter: ${taskName} progress: ${percent}%`));
+        dataProcessor.on('complete', (taskName, result) => log(`EventEmitter: ${taskName} completed with result: ${JSON.stringify(result)}`));
+        dataProcessor.on('error', (taskName, error) => logError(`EventEmitter: ${taskName} failed: ${error.message}`));
+
+        const simulateDataProcessing = (taskName) => {
+            dataProcessor.emit('start', taskName);
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                dataProcessor.emit('progress', taskName, progress);
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    if (Math.random() > 0.1) {
+                        dataProcessor.emit('complete', taskName, { processed: true, items: 42 });
+                    } else {
+                        dataProcessor.emit('error', taskName, new Error('Random processing error'));
+                    }
+                }
+            }, 200);
+        };
+
+        setTimeout(() => {
+            log('Starting event-based data processing...');
+            simulateDataProcessing('Dataset-A');
+            setTimeout(() => simulateDataProcessing('Dataset-B'), 1000);
+        }, 6000);
+
+        // 6. CALLBACK WITH TIMEOUT PATTERN
+        log('\n--- Callback with Timeout Pattern ---');
+
+        const withTimeout = (fn, timeout, ...args) => (callback) => {
+            let completed = false;
+            const timeoutId = setTimeout(() => {
+                if (!completed) {
+                    completed = true;
+                    callback(new Error(`Operation timed out after ${timeout}ms`));
+                }
+            }, timeout);
+            fn(...args, (error, result) => {
+                if (!completed) {
+                    completed = true;
+                    clearTimeout(timeoutId);
+                    callback(error, result);
+                }
+            });
+        };
+
+        const slowOperation = (shouldBeVerySlow, callback) => {
+            const delay = shouldBeVerySlow ? 3000 : 500;
+            setTimeout(() => callback(null, 'Operation completed'), delay);
+        };
+
+        setTimeout(() => {
+            log('Testing callback with timeout (fast operation):');
+            const fastOpWithTimeout = withTimeout(slowOperation, 1000, false);
+            fastOpWithTimeout((error, result) => {
+                if (error) logError(`Fast op error: ${error.message}`);
+                else log(`Fast op success: ${result}`);
+            });
+
+            setTimeout(() => {
+                log('Testing callback with timeout (slow operation - will timeout):');
+                const slowOpWithTimeout = withTimeout(slowOperation, 1000, true);
+                slowOpWithTimeout((error, result) => {
+                    if (error) logError(`Slow op error: ${error.message}`);
+                    else log(`Slow op success: ${result}`);
+                });
+            }, 1000);
+        }, 8000);
+
+        // Summary
+        setTimeout(() => {
+            log('\n=== Summary ===');
+            log('Callback patterns covered:');
+            log('• Basic callback functions with error-first convention');
+            log('• Simulated and real API calls');
+            log('• Callback hell and its problems');
+            log('• Function composition with callbacks');
+            log('• Event-driven callbacks');
+            log('• Timeout handling with callbacks');
+            log('• Error handling strategies');
+        }, 12000);
+    </script>
+</body>
+</html>

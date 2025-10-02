@@ -1,0 +1,30 @@
+/* Styling Font Awesome Icons */
+.fa-thumbs-up {
+    color: green;
+    font-size: 24px;
+}
+
+.fa-twitter {
+   color: skyblue;
+   font-size: 48px; /* Larger size */
+}
+
+.fa-facebook {
+   color: rgb(59, 68, 162);
+   font-size: 24px;
+}
+
+.fa-youtube {
+    color: red;
+    font-size: 24px;
+}
+
+/* Styling Google Material Symbols */
+.material-symbols-outlined {
+    font-size: 24px; /* Default size for these icons */
+}
+
+.icon-favorite {
+   color: maroon;
+   font-size: 48px; /* Larger size */
+}

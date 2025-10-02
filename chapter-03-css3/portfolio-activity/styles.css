@@ -1,0 +1,87 @@
+/* Universal Box Sizing and Reset */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+.back-link {
+    display: block;
+    padding: 1rem;
+}
+
+/* Main Header */
+.main-header {
+  height: 64px;
+  background-color: rgb(133, 36, 212);
+  padding-top: 16px;
+  padding-left: 16px;
+}
+
+.main-header-title {
+  color: white;
+  font-size: 24px;
+}
+
+/* Hero and Information Sections */
+.hero {
+  margin-top: 30px;
+  text-align: center; 
+}
+
+.information {
+  text-align: center;
+}
+
+.hero-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* This makes the image a perfect circle */
+}
+
+.information .skills {
+  list-style: none;
+  padding: 0;
+}
+
+.information .skills li {
+  display: inline;
+}
+
+/* Project Cards */
+.projects {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.project-item {
+  border: 1px solid #dcdcdc;
+  width: 150px;
+  padding: 16px;
+  margin: 0 auto 16px;
+  border-radius: 4px;
+}
+
+.projects .project-item h3 {
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* Footer Links */
+footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+
+footer a {
+  margin-right: 16px;
+}
+
+footer a:last-child {
+  margin-right: 0;
+}

@@ -1,0 +1,34 @@
+body {
+    font-family: sans-serif;
+}
+
+/* Level 4: !important (Overrides everything) */
+/* Uncomment the line below to see !important in action */
+/*
+button {
+    background-color: aqua !important;
+}
+*/
+
+/* Level 3: ID Selector (More specific than class) */
+#buttonElement {
+    background-color: purple;
+}
+
+/* Level 2: Class Selector (More specific than element) */
+.button-element {
+    background-color: tomato;
+}
+
+/* Level 1: Element Selector (Least specific) */
+button {
+    background-color: aqua;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: white;
+    font-size: 1rem;
+}
+
+/* The final background color will be yellow because of the inline style in the HTML, which is Level 4 in specificity. If you uncomment the !important rule, it will become aqua. */

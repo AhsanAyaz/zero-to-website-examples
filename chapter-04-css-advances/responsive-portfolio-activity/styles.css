@@ -1,0 +1,116 @@
+/* Universal Box Sizing and Reset */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+.back-link {
+    display: block;
+    padding: 1rem;
+}
+
+/* Main Header */
+.main-header {
+  height: 64px;
+  background-color: rgb(133, 36, 212);
+  padding-top: 16px;
+  padding-left: 16px;
+}
+
+.main-header-title {
+  color: white;
+  font-size: 24px;
+}
+
+/* Hero and Information Sections */
+.hero, .information, footer {
+  text-align: center;
+}
+
+.hero {
+  margin-top: 30px;
+}
+
+.hero-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.information .skills {
+  list-style: none;
+  padding: 0;
+}
+
+.information .skills li {
+  display: inline;
+}
+
+/* Project Cards */
+.projects {
+  margin-top: 40px;
+  padding: 0 1rem;
+  /* Flexbox for responsive layout */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.project-item {
+  border: 1px solid #dcdcdc;
+  width: 200px; /* Base width */
+  padding: 16px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.projects .project-item h3 {
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* Footer Links */
+footer {
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+
+footer a {
+  margin: 0 8px;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablet Breakpoint */
+@media (max-width: 768px) {
+    .projects {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-item {
+        width: 80%;
+        max-width: 400px;
+    }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 480px) {
+    .main-header-title {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .project-item {
+        width: 100%;
+    }
+}

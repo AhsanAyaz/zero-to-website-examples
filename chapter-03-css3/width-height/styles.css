@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.box {
+    background-color: #333;
+    color: white;
+    border: 2px dashed red;
+    padding: 20px;
+    margin-bottom: 2rem;
+}
+
+.fixed-size {
+    height: 100px;
+    width: 100px;
+}
+
+.responsive-size {
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.overflow-box {
+    max-height: 200px;
+    overflow-y: auto;
+}

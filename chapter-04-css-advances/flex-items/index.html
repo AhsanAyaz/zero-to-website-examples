@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flex Items</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 4 Examples</a>
+    <h1>CSS Flex Items</h1>
+
+    <h2>The <code>order</code> Property</h2>
+    <div class="boxes order-example">
+        <div class="box order-1">Box 1 (order: 2)</div>
+        <div class="box order-2">Box 2 (order: 3)</div>
+        <div class="box order-3">Box 3 (order: 1)</div>
+    </div>
+
+    <h2>The <code>flex-grow</code> Property</h2>
+    <div class="boxes grow-example">
+        <div class="box grow-1">Grow 1</div>
+        <div class="box grow-2">Grow 2</div>
+        <div class="box grow-3">Grow 1</div>
+    </div>
+
+    <h2>The <code>flex-shrink</code> Property</h2>
+    <p>Resize the container to see the effect. Box 4 will not shrink.</p>
+    <div class="boxes shrink-example">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+        <div class="box shrink-0">Box 4 (shrink: 0)</div>
+        <div class="box">Box 5</div>
+    </div>
+
+    <h2>The <code>align-self</code> Property</h2>
+    <div class="boxes align-self-example">
+        <div class="box">Default (center)</div>
+        <div class="box self-start">align-self: flex-start</div>
+        <div class="box">Default (center)</div>
+        <div class="box self-end">align-self: flex-end</div>
+    </div>
+</body>
+</html>

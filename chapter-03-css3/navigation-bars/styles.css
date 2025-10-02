@@ -1,0 +1,42 @@
+/* Initial and Common Styling */
+header nav ul,
+aside nav ul {
+   list-style: none; /* Removes the bullet points */
+   margin: 0;
+   padding: 4px 8px;
+   display: flex;
+   background-color: #333;
+   gap: 16px; /* Adds space between flex items */
+}
+
+/* Common link styling */
+header nav ul li a,
+aside nav ul li a {
+   color: white;
+   text-decoration: none; /* Removes the underline */
+}
+
+/* Common hover effect */
+header nav ul li a:hover,
+aside nav ul li a:hover {
+   text-decoration: underline;
+}
+
+
+/* Styling the Horizontal Navbar */
+header nav ul {
+   height: 40px;
+   align-items: center;      /* Vertically centers the items */
+   justify-content: flex-end; /* Horizontally aligns items to the right */
+}
+
+
+/* Styling the Vertical Navbar */
+aside {
+    width: 200px; /* Give the aside a width */
+}
+
+aside nav ul {
+   flex-direction: column; /* Stacks flex items vertically */
+   align-items: flex-start; /* Aligns items to the left */
+}

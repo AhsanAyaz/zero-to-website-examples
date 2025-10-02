@@ -1,0 +1,46 @@
+body {
+    font-family: sans-serif;
+    padding-bottom: 50px;
+}
+
+.box {
+    background-color: tomato;
+    color: white;
+    padding: 20px;
+    border: 1px solid black;
+    width: 200px;
+    margin: 100px auto; /* Center the boxes and add space */
+    text-align: center;
+}
+
+/* 1. Horizontal and Vertical Offsets */
+.simple-shadow {
+    box-shadow: 10px 10px;
+}
+
+/* 2. Blur Radius */
+.blur-shadow {
+    box-shadow: 10px 10px 4px;
+}
+
+/* 3. Spread Radius */
+.spread-shadow {
+    box-shadow: 10px 10px 24px 10px;
+}
+
+/* 4. Color */
+.color-shadow {
+    box-shadow: 10px 10px 24px 10px orange;
+}
+
+/* Inset Shadow */
+.inset-shadow {
+    box-shadow: inset 10px 10px seagreen;
+}
+
+/* Stacking Multiple Shadows */
+.multiple-shadows {
+    box-shadow: 
+        10px 10px 20px seagreen,
+        -10px -10px 20px orange;
+}

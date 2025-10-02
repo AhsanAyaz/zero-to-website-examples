@@ -1,0 +1,69 @@
+body {
+    font-family: sans-serif;
+}
+
+#mainSection {
+    position: relative;
+    height: 250px;
+    border: 1px solid #ccc;
+    margin-top: 1rem;
+}
+
+.box {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    padding: 1rem;
+    color: white;
+}
+
+#box1 { 
+    background-color: tomato;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+}
+#box2 { 
+    background-color: mediumaquamarine;
+    top: 60px;
+    left: 60px;
+    z-index: 2;
+}
+#box3 { 
+    background-color: skyblue;
+    top: 100px;
+    left: 100px;
+    z-index: 1;
+}
+
+/* Modal Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Initially hidden for demonstration */
+    display: none; 
+}
+
+.overlay-card {
+    background-color: white;
+    width: 80%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+/* To demonstrate the modal, you would typically use JavaScript to toggle the 'display' property of the overlay. For this static example, you can temporarily remove 'display: none' to see it. */
+h4:last-of-type:hover + .overlay {
+    display: flex;
+}
+h4:last-of-type {
+    cursor: pointer;
+}

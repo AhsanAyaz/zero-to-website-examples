@@ -1,0 +1,34 @@
+html, body {
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+}
+
+.back-link {
+    display: block;
+    padding: 1rem;
+    text-align: left;
+}
+
+#gameSection {
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+#gameSection .player {
+    width: 200px;
+    height: 200px;
+}
+
+#gameSection .players-row {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 40px;
+}
+
+#gameSection .player#comp1 {
+    transform: rotate(135deg);
+}
+
+#gameSection .player#comp2 {
+    transform: rotate(215deg);
+}

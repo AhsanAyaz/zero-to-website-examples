@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tables</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        caption {
+            padding: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>HTML Tables</h1>
+    <p>HTML tables allow web developers to arrange data into rows and columns.</p>
+
+    <hr>
+
+    <h3>Basic Table</h3>
+    <table>
+        <caption>Monthly Savings</caption>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Savings</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>January</td>
+                <td>$100</td>
+            </tr>
+            <tr>
+                <td>February</td>
+                <td>$80</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total</td>
+                <td>$180</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <h3>Table with Colspan and Rowspan</h3>
+    <table>
+        <caption>Employee Schedule</caption>
+        <tr>
+            <th>Name</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td colspan="2">9am - 5pm</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Jane</td>
+            <td>9am - 12pm</td>
+            <td>1pm - 5pm</td>
+        </tr>
+        <tr>
+            <td>1pm - 5pm</td>
+            <td>9am - 12pm</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block vs. Inline Elements</title>
+    <style>
+        .block-example, .inline-example {
+            border: 2px solid #333;
+            margin: 10px;
+            padding: 10px;
+        }
+        .block-example { background-color: lightblue; }
+        .inline-example { background-color: lightpink; }
+        span { border: 1px solid red; }
+        div { border: 1px solid blue; }
+    </style>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>Block vs. Inline Elements</h1>
+    <p>This example visually demonstrates the difference between block-level and inline elements.</p>
+
+    <hr>
+
+    <h2>Block-level Elements</h2>
+    <p>Block-level elements always start on a new line and take up the full width available. The blue border shows their container.</p>
+    <div class="block-example">This is a <strong>div</strong>. It's a block-level element.</div>
+    <p class="block-example">This is a <strong>paragraph</strong>. It's also a block-level element.</p>
+    <ul class="block-example">
+        <li>This is a list, which is block-level.</li>
+    </ul>
+
+    <h2>Inline Elements</h2>
+    <p>Inline elements do not start on a new line and only take up as much width as necessary. The red border shows their container.</p>
+    <div class="block-example">
+        This is a paragraph containing <span class="inline-example">a <strong>span</strong> element</span>, 
+        <a href="#" class="inline-example">an <strong>anchor</strong> tag</a>, and 
+        <strong class="inline-example">a <strong>strong</strong> tag</strong>. They all flow within the line.
+        <img src="https://via.placeholder.com/50" alt="placeholder" class="inline-example"> (an image is also inline).
+    </div>
+</body>
+</html>

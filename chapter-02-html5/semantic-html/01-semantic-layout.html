@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Layout</title>
+    <style>
+        body { font-family: sans-serif; color: #333; }
+        .semantic-layout, .non-semantic-layout {
+            border: 2px solid #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        header, footer, nav, main, article, section, aside {
+            display: block; /* for older browsers */
+            border: 1px solid #999;
+            padding: 10px;
+            margin: 5px;
+        }
+        header { background-color: #f2b4a2; }
+        nav { background-color: #a2f2b4; }
+        main { background-color: #a2b4f2; }
+        article { background-color: #f2a2e4; }
+        section { background-color: #f2e4a2; }
+        aside { background-color: #a2f2f2; float: right; width: 30%; }
+        footer { background-color: #ccc; clear: both; }
+
+        .non-semantic-layout div {
+            border: 1px solid #999;
+            padding: 10px;
+            margin: 5px;
+        }
+        #header { background-color: #f2b4a2; }
+        #nav { background-color: #a2f2b4; }
+        #main { background-color: #a2b4f2; }
+        #article { background-color: #f2a2e4; }
+        #section { background-color: #f2e4a2; }
+        #aside { background-color: #a2f2f2; float: right; width: 30%; }
+        #footer { background-color: #ccc; clear: both; }
+    </style>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>Semantic HTML</h1>
+    <p>Semantic HTML elements are those that clearly describe their meaning in a human- and machine-readable way. They make the web more accessible and improve SEO.</p>
+
+    <hr>
+
+    <h2>Example of a Semantic Layout</h2>
+    <div class="semantic-layout">
+        <header>
+            <h1>My Website</h1>
+            <p>A slogan or tagline</p>
+        </header>
+        <nav>
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a>
+        </nav>
+        <main>
+            <aside>
+                <p>This is an aside, for content related to the main content.</p>
+            </aside>
+            <article>
+                <h2>Article Title</h2>
+                <section>
+                    <h3>Section 1</h3>
+                    <p>Content for section 1...</p>
+                </section>
+                <section>
+                    <h3>Section 2</h3>
+                    <p>Content for section 2...</p>
+                </section>
+            </article>
+        </main>
+        <footer>
+            <p>&copy; 2025 My Website</p>
+        </footer>
+    </div>
+
+    <h2>Same Layout with Non-Semantic <code>&lt;div&gt;</code>s</h2>
+    <div class="non-semantic-layout">
+        <div id="header">
+            <h1>My Website</h1>
+            <p>A slogan or tagline</p>
+        </div>
+        <div id="nav">
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a>
+        </div>
+        <div id="main">
+            <div id="aside">
+                <p>This is a div acting as an aside.</p>
+            </div>
+            <div id="article">
+                <h2>Article Title</h2>
+                <div id="section">
+                    <h3>Section 1</h3>
+                    <p>Content for section 1...</p>
+                </div>
+                <div id="section">
+                    <h3>Section 2</h3>
+                    <p>Content for section 2...</p>
+                </div>
+            </div>
+        </div>
+        <div id="footer">
+            <p>&copy; 2025 My Website</p>
+        </div>
+    </div>
+</body>
+</html>

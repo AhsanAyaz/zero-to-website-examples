@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Audio and Video</title>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>HTML Audio &amp; Video Tags</h1>
+    <p>HTML5 introduced the <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> elements for embedding media.</p>
+
+    <hr>
+
+    <h2>Audio Example</h2>
+    <p>The <code>&lt;audio&gt;</code> tag embeds sound content. The <code>controls</code> attribute adds audio controls, like play, pause, and volume.</p>
+    <audio controls>
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+        <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <h2>Video Example</h2>
+    <p>The <code>&lt;video&gt;</code> tag embeds video content. The <code>controls</code> attribute adds video controls, like play, pause, and fullscreen.</p>
+    <video width="400" controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+        Your browser does not support the video tag.
+    </video>
+
+    <h3>Video with more attributes</h3>
+    <ul>
+        <li><code>autoplay</code>: The video will start playing as soon as it is ready (often muted by browsers).</li>
+        <li><code>muted</code>: The audio output of the video should be muted.</li>
+        <li><code>loop</code>: The video will start over again, every time it is finished.</li>
+        <li><code>poster</code>: Specifies an image to be shown while the video is downloading, or until the user hits the play button.</li>
+    </ul>
+    <video width="400" controls poster="https://via.placeholder.com/400x225.png?text=Video+Poster" muted loop>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</body>
+</html>

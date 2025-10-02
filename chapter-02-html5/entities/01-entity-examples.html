@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Entities</title>
+    <style>
+        body { font-family: sans-serif; }
+        code { background-color: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <a href="../index.html">← Back to Chapter 2 Examples</a>
+    <h1>HTML Entities</h1>
+    <p>Some characters are reserved in HTML. If you use the less than (&lt;) or greater than (&gt;) signs in your text, the browser might mix them with tags. Character entities are used to display reserved characters in HTML.</p>
+
+    <hr>
+
+    <h3>Common Entities</h3>
+    <ul>
+        <li>Less than: <code>&amp;lt;</code> or <code>&amp;#60;</code> displays as &lt;</li>
+        <li>Greater than: <code>&amp;gt;</code> or <code>&amp;#62;</code> displays as &gt;</li>
+        <li>Ampersand: <code>&amp;amp;</code> or <code>&amp;#38;</code> displays as &amp;</li>
+        <li>Double quote: <code>&amp;quot;</code> or <code>&amp;#34;</code> displays as "</li>
+        <li>Single quote: <code>&amp;apos;</code> or <code>&amp;#39;</code> displays as '</li>
+        <li>Copyright: <code>&amp;copy;</code> or <code>&amp;#169;</code> displays as &copy;</li>
+        <li>Registered trademark: <code>&amp;reg;</code> or <code>&amp;#174;</code> displays as &reg;</li>
+    </ul>
+
+    <h3>Example Usage</h3>
+    <p>To write <code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code> literally on a page, you must use entities:</p>
+    <p><code>&amp;lt;p&amp;gt;This is a paragraph.&amp;lt;/p&amp;gt;</code></p>
+
+    <h3>Non-Breaking Space</h3>
+    <p>The <code>&amp;nbsp;</code> entity creates a space that will not break into a new line. Two words separated by a non-breaking space will stick together.</p>
+    <p>This sentence has extra &nbsp; &nbsp; &nbsp; spaces using <code>&amp;nbsp;</code>.</p>
+</body>
+</html>

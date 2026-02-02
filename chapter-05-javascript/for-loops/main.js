@@ -20,7 +20,7 @@ console.log('Student 5');
 // The Solution: The for Loop
 console.log('\nWith for loop - efficient code:');
 for (let i = 1; i <= 5; i++) {
-    console.log('Student ' + i);
+    console.log(`Student ${i}`);
 }
 
 // Basic for loop structure
@@ -34,7 +34,7 @@ const fruits = ['apple', 'banana', 'orange', 'grape', 'strawberry'];
 
 console.log('\nIterating through fruits array:');
 for (let i = 0; i < fruits.length; i++) {
-    console.log('Index ' + i + ':', fruits[i]);
+    console.log(`Index ${i}:`, fruits[i]);
 }
 
 // Creating New Arrays with Loops
@@ -52,7 +52,7 @@ console.log('Doubled:', doubled);
 // Looping in Reverse
 console.log('\nLooping in reverse:');
 for (let i = fruits.length - 1; i >= 0; i--) {
-    console.log('Reverse index ' + i + ':', fruits[i]);
+    console.log(`Reverse index ${i}:`, fruits[i]);
 }
 
 // Different step sizes
@@ -65,6 +65,6 @@ for (let i = 0; i <= 20; i += 2) {
 console.log('\nMultiplication table (3x3):');
 for (let i = 1; i <= 3; i++) {
     for (let j = 1; j <= 3; j++) {
-        console.log(i + ' x ' + j + ' = ' + (i * j));
+        console.log(`${i} x ${j} = ${i * j}`);
     }
 }

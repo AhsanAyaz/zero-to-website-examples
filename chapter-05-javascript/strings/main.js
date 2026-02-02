@@ -33,7 +33,7 @@ const tab = "Column 1\tColumn 2";
 
 console.log('Escaped quotes 1:', escaped1);
 console.log('Escaped quotes 2:', escaped2);
-console.log('New line example:\n' + newLine);
+console.log(`New line example:\n${newLine}`);
 console.log('Tab example:', tab);
 
 // Essential String Operations
@@ -47,7 +47,7 @@ console.log('Length of empty string:', ''.length);
 const greeting = 'Hello';
 const target = 'World';
 const exclamation = '!';
-const fullGreeting = greeting + ', ' + target + exclamation;
+const fullGreeting = `${greeting}, ${target}${exclamation}`;
 
 console.log('Concatenated greeting:', fullGreeting);
 

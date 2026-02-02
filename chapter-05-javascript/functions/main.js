@@ -22,7 +22,7 @@ sayHello();
 
 // Function with parameters
 function greet(name) {
-    console.log('Hello, ' + name + '!');
+    console.log(`Hello, ${name}!`);
 }
 
 greet('Ahsan');
@@ -30,7 +30,7 @@ greet('World');
 
 // Function with multiple parameters
 function add(a, b) {
-    console.log(a + ' + ' + b + ' = ' + (a + b));
+    console.log(`${a} + ${b} = ${a + b}`);
 }
 
 add(5, 3);

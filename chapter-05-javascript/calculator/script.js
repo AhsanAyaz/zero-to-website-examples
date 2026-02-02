@@ -16,5 +16,5 @@ function startCalculator() {
     const result = num1AsNum + num2AsNum;
 
     // Display the result
-    alert('Result is ' + result);
+    alert(`Result is ${result}`);
 }

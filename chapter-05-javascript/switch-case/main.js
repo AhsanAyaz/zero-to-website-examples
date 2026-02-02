@@ -39,5 +39,5 @@ const main = () => {
             alert('invalid operator');
             return;
     }
-    alert('Result is ' + result);
+    alert(`Result is ${result}`);
 };

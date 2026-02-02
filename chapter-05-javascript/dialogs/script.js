@@ -16,7 +16,7 @@ button.addEventListener('click', () => {
         alert('You did not enter a name.');
     } else {
         // User entered a name and clicked "OK"
-        alert('Hello, ' + userName + '!');
+        alert(`Hello, ${userName}!`);
     }
 
     // 3. Use confirm() to ask a yes/no question

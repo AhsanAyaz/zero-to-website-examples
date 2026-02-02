@@ -19,7 +19,7 @@ body {
 }
 
 .column {
-    flex: 25%;
+    flex: 0 0 25%;
     max-width: 25%;
     padding: 0 4px; /* Gutter between columns */
 }
@@ -35,7 +35,7 @@ body {
 @media all and (max-width: 960px) {
     .column {
         max-width: 50%;
-        flex: 50%;
+        flex: 0 0 50%;
     }
 }
 
@@ -43,6 +43,6 @@ body {
 @media all and (max-width: 500px) {
     .column {
         max-width: 100%;
-        flex: 100%;
+        flex: 0 0 100%;
     }
 }

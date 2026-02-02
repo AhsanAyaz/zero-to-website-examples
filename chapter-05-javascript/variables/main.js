@@ -9,7 +9,7 @@
     };
 })();
 
-var myName = 'Ahsan';
+const myName = 'Ahsan';
 
 console.log(myName); // Output: 'Ahsan'
 

@@ -29,7 +29,7 @@
             <input type="reset" id="reset-button" value="Reset Form"><br><br>
 
             <label for="button-button">Generic Button:</label>
-            <input type="button" id="button-button" value="Click Me" onclick="alert('Hello World!')"><br><br>
+            <input type="button" id="button-button" value="Click Me"><br><br>
 
             <p>Radio Buttons (select one):</p>
             <input type="radio" id="html" name="fav_language" value="HTML">
@@ -84,5 +84,10 @@
         <br>
         <input type="submit">
     </form>
+    <script>
+      document.getElementById('button-button').addEventListener('click', () => {
+        alert('Hello World!');
+      });
+    </script>
 </body>
 </html>

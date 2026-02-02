@@ -7,7 +7,10 @@
 </head>
 <body>
     <h1>JavaScript basic calculator</h1>
-    <button onclick="startCalculator()">Start Calculator</button>
+    <button id="start-btn">Start Calculator</button>
     <script src="./script.js"></script>
+    <script>
+      document.getElementById('start-btn').addEventListener('click', startCalculator);
+    </script>
 </body>
 </html>
